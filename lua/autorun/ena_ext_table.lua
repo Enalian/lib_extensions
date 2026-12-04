@@ -28,7 +28,7 @@ end
 function table.Filter( tbl, filterFunc )
     local newTbl = {}
     for k, v in pairs(tbl or {}) do
-        if isfunction(filterFunc) and filterFunc(k, v) ~= nil and filterFunc(k, v) ~= false then
+        if isfunction(filterFunc) and filterFunc(k, v) then
             if table.IsSequential(tbl) then
                 table.insert(newTbl, v)
             else
