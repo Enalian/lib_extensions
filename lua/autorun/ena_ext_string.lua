@@ -1,7 +1,13 @@
 function string.AsBytes(str)
 	local res = {}
-	for ch in string.gmatch(str, "[%z\1-\127\194-\244][\128-\191]*") do
-		table.insert(res, ch)
+	if isfunction(utf8.sub) then
+		for i = 1, utf8.len(str) do
+			table.insert(res, utf8.sub(str, i, i))
+		end
+	else
+		for ch in string.gmatch(str, "[%z\1-\127\194-\244][\128-\191]*") do
+			table.insert(res, ch)
+		end
 	end
 	return res
 end
