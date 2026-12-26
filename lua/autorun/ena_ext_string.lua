@@ -12,9 +12,7 @@ function string.SafeArg(str)
 	local inQuote = false
 	local lastWasSpace = false
 
-	for i = 1, #str do
-		local char = string.sub(str, i, i)
-
+	for _, char in ipairs(string.AsBytes(str)) do
 		if char == '"' or char == "'" then
 			inQuote = not inQuote
 			lastWasSpace = false
