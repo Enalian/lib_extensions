@@ -41,3 +41,29 @@ function string.SafeArg(str)
 	table.insert(argTable, currentArg)
 	return argTable
 end
+
+function string.TrimPrefixChar(str, char)
+	if not isstring(str) or not isstring(char) or char == "" then
+		return str
+	end
+
+	local step = #char
+	while #str >= step and string.sub(str, 1, step) == char do
+		str = string.sub(str, step + 1)
+	end
+
+	return str
+end
+
+function string.TrimSuffixChar(str, char)
+	if not isstring(str) or not isstring(char) or char == "" then
+		return str
+	end
+
+	local step = #char
+	while #str >= step and string.sub(str, #str - step + 1, #str) == char do
+		str = string.sub(str, 1, #str - step)
+	end
+
+	return str
+end
