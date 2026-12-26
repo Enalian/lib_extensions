@@ -1,5 +1,5 @@
 function string.AsBytes(str)
-    local res = {}
+	local res = {}
 	for ch in string.gmatch(str, "[%z\1-\127\194-\244][\128-\191]*") do
 		table.insert(res, ch)
 	end
@@ -7,13 +7,13 @@ function string.AsBytes(str)
 end
 
 function string.SafeArg(str)
-    local argTable = {}
+	local argTable = {}
 	local currentArg = ""
 	local inQuote = false
 	local lastWasSpace = false
 
-	for i = 1, #args_str do
-		local char = string.sub(args_str, i, i)
+	for i = 1, #str do
+		local char = string.sub(str, i, i)
 
 		if char == '"' or char == "'" then
 			inQuote = not inQuote
