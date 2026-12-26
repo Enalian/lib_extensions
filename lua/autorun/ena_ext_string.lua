@@ -43,7 +43,9 @@ function string.SafeArg(str)
 end
 
 function string.EscapeArg(str)
-	if str:find(" ", 1, true) then
+	if str:find(" ", 1, true) or str:find("\t", 1, true) or str:find("\n", 1, true) then
+		str = string.Replace(str, "\t", "    ")
+		str = string.Replace(str, "\n", "\t")
 		return string.format("%q", str)
 	end
 end
