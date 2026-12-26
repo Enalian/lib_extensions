@@ -43,7 +43,7 @@ function string.SafeArg(str)
 end
 
 function string.TrimPrefixChar(str, char)
-	if not isstring(str) or not isstring(char) or char == "" then
+	if not isstring(str) or not isstring(char) or char == "" or #char > 1 then
 		return str
 	end
 
@@ -56,7 +56,7 @@ function string.TrimPrefixChar(str, char)
 end
 
 function string.TrimSuffixChar(str, char)
-	if not isstring(str) or not isstring(char) or char == "" then
+	if not isstring(str) or not isstring(char) or char == "" or #char > 1 then
 		return str
 	end
 
