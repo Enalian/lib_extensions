@@ -42,8 +42,14 @@ function string.SafeArg(str)
 	return argTable
 end
 
+function string.EscapeArg(str)
+	if str:find(" ", 1, true) then
+		return string.format("%q", str)
+	end
+end
+
 function string.TrimPrefixChar(str, char)
-	if not isstring(str) or not isstring(char) or char == "" or #char > 1 then
+	if not isstring(char) or char == "" or #char > 1 then
 		return str
 	end
 
@@ -56,7 +62,7 @@ function string.TrimPrefixChar(str, char)
 end
 
 function string.TrimSuffixChar(str, char)
-	if not isstring(str) or not isstring(char) or char == "" or #char > 1 then
+	if not isstring(char) or char == "" or #char > 1 then
 		return str
 	end
 
