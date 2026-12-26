@@ -9,6 +9,7 @@ function string.AsBytes(str)
 			table.insert(res, ch)
 		end
 	end
+
 	return res
 end
 
